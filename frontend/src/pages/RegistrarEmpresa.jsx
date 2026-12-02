@@ -29,6 +29,7 @@ export default function RegistrarEmpresa() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState(""); // "success" | "error" | "info"
   const [submitting, setSubmitting] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
   const onChange = (e) => {
     const { name, value } = e.target;
@@ -66,6 +67,11 @@ export default function RegistrarEmpresa() {
     }
     if (!form.contactoNombre || !form.contactoApellido || !form.contactoEmail) {
       setMessage("⚠️ Los datos del contacto (nombre, apellido y email) son obligatorios.");
+      setMessageType("error");
+      return;
+    }
+    if (!acceptedTerms) {
+      setMessage("⚠️ Debes aceptar las condiciones legales y políticas de privacidad.");
       setMessageType("error");
       return;
     }
@@ -276,8 +282,21 @@ export default function RegistrarEmpresa() {
             onChange={onChange}
           />
 
+          <div style={{ gridColumn: "1 / -1", display: "flex", alignItems: "flex-start", gap: "0.6rem", marginTop: "0.25rem" }}>
+            <input
+              id="acceptTerms"
+              type="checkbox"
+              checked={acceptedTerms}
+              onChange={(e) => setAcceptedTerms(e.target.checked)}
+              style={{ width: "auto", marginTop: "0.2rem", cursor: "pointer" }}
+            />
+            <label htmlFor="acceptTerms" className="empresa-legal" style={{ margin: 0, textAlign: "left", cursor: "pointer" }}>
+              Acepto las condiciones legales y políticas de privacidad de UTN CONECTA para crear una cuenta, publicar vacantes y contactar candidatos.
+            </label>
+          </div>
+
           <div className="empresa-actions">
-            <button type="submit" className="btn registrar" disabled={submitting}>
+            <button type="submit" className="btn registrar" disabled={submitting || !acceptedTerms}>
               {submitting ? "Registrando…" : "Registrar empresa"}
             </button>
             <button
@@ -305,12 +324,6 @@ export default function RegistrarEmpresa() {
             {message}
           </div>
         )}
-
-        <p className="empresa-legal">
-          Al hacer clic en Registrar empresa, aceptás las condiciones legales y
-          políticas de privacidad de UTN CONECTA para crear una cuenta, publicar
-          vacantes y contactar candidatos.
-        </p>
       </div>
     </section>
   );

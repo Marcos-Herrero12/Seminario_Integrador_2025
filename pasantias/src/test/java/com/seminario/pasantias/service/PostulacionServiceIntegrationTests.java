@@ -62,6 +62,7 @@ class PostulacionServiceIntegrationTests {
 
         pasantiaMapper.insert(pasantia);
         pasantiaMapper.insertPasantiaCarrera(pasantia.getIdPasantia(), 6);
+        pasantiaMapper.insertPasantiaCarrera(pasantia.getIdPasantia(), 2);
         testPasantiaId = pasantia.getIdPasantia();
     }
 

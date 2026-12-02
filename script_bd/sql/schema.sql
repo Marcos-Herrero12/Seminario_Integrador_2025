@@ -238,7 +238,9 @@ INSERT INTO Usuario (username, email, password, id_rol, activo) VALUES
 ('amx_claro_user', 'rrhh@claro.com.ar', '$2a$10$XxM932luMMMgVuTyTCOaj.VqnTNK/yWtRy3dR7BUJuaqh76TE10gO', 3, TRUE), -- Contraseña: empresa123
 ('avenue_user', 'rocio.suarez@grupoquijada.com.ar', '$2a$10$XxM932luMMMgVuTyTCOaj.VqnTNK/yWtRy3dR7BUJuaqh76TE10gO', 3, TRUE), -- Contraseña: empresa123
 ('dayco_user', 'alfonsina.gioino@dayco.com', '$2a$10$XxM932luMMMgVuTyTCOaj.VqnTNK/yWtRy3dR7BUJuaqh76TE10gO', 3, TRUE), -- Contraseña: empresa123
-('hospital_privado_user', 'azul.merlo@hospitalprivado.com.ar', '$2a$10$XxM932luMMMgVuTyTCOaj.VqnTNK/yWtRy3dR7BUJuaqh76TE10gO', 3, TRUE); -- Contraseña: empresa123
+('hospital_privado_user', 'azul.merlo@hospitalprivado.com.ar', '$2a$10$XxM932luMMMgVuTyTCOaj.VqnTNK/yWtRy3dR7BUJuaqh76TE10gO', 3, TRUE), -- Contraseña: empresa123
+('estudiante2', 'maria.lopez@estudiantes.com', '$2a$10$NRCLtCsvTEz8F7u1JmX5K.M6aY7P7pgWOHuFLvLh7Lc0ZLCaIrat2', 2, TRUE), -- Contraseña: estudiante123
+('estudiante3', 'carlos.fernandez@estudiantes.com', '$2a$10$NRCLtCsvTEz8F7u1JmX5K.M6aY7P7pgWOHuFLvLh7Lc0ZLCaIrat2', 2, TRUE); -- Contraseña: estudiante123
 
 --
 -- Inserta datos de ejemplo para Carrera
@@ -313,15 +315,15 @@ INSERT INTO Contacto (nombre, apellido, email_responsable, telefono_responsable,
 --
 -- Inserta datos de ejemplo para Estudiante
 --
-INSERT INTO Estudiante (dni, apellido, nombre, especialidad, nro_legajo, email, tel_celular, id_usuario, activo) VALUES
-('12345678', 'García', 'Juan', 'Ingeniería en Sistemas', 'L001', 'juan.garcia@estudiantes.com', '351-1234567', 2, TRUE);
+INSERT INTO Estudiante (dni, apellido, nombre, especialidad, nro_legajo, calle, nro_calle, barrio, localidad, provincia, email, tel_celular, tel_fijo, id_usuario, activo) VALUES
+('12345678', 'García', 'Juan', 'Ingeniería en Sistemas', 'L001', 'Av. Vélez Sarsfield', 1500, 'Nueva Córdoba', 'Córdoba', 'Córdoba', 'estudiante1@estudiantes.com', '351-1234567', '0351-4221100', 2, TRUE);
 -- Estudiante 2
 INSERT INTO Estudiante (dni, apellido, nombre, especialidad, nro_legajo, email, tel_celular, id_usuario, activo)
-VALUES ('23456789', 'López', 'María', 'Ingeniería Industrial', 'L002', 'maria.lopez@estudiantes.com', '351-9876543', 2, TRUE);
+VALUES ('23456789', 'López', 'María', 'Ingeniería Industrial', 'L002', 'maria.lopez@estudiantes.com', '351-9876543', 26, TRUE);
 
 -- Estudiante 3
 INSERT INTO Estudiante (dni, apellido, nombre, especialidad, nro_legajo, email, tel_celular, id_usuario, activo)
-VALUES ('34567890', 'Fernández', 'Carlos', 'Ingeniería Mecánica', 'L003', 'carlos.fernandez@estudiantes.com', '351-4567890', 2, TRUE);
+VALUES ('34567890', 'Fernández', 'Carlos', 'Ingeniería Mecánica', 'L003', 'carlos.fernandez@estudiantes.com', '351-4567890', 27, TRUE);
 
 --
 -- Inserta datos de ejemplo para CV
@@ -335,13 +337,13 @@ INSERT INTO CV (nombre_archivo, datos_cv, id_estudiante) VALUES
 -- Inserta datos de ejemplo para Pasantia
 --
 INSERT INTO Pasantia (titulo, puesto_a_cubrir, ciudad, modalidad, asignacion_estimulo, cantidad_de_pasantes, fecha_publicacion, fecha_caducidad, estado, email_contacto, conocimientos, otros_requisitos, beneficios, id_empresa) VALUES
-('Desarrollador Backend Java', 'Desarrollador Junior', 'Córdoba', 'Híbrida', 50000.0, 2, '2025-11-01', '2026-02-01', 'PUBLICADA', 'rrhh@biofarmaweb.com.ar', NULL, NULL, NULL, 1),
-('Analista de Sistemas', 'Analista Junior', 'Córdoba', 'Presencial', 45000.0, 1, '2025-11-01', '2026-01-15', 'PUBLICADA', 'seleccion@hospital-italiano.org.ar', NULL, NULL, NULL, 3),
-('Desarrollador Frontend React', 'Desarrollador Frontend', 'Córdoba', 'Remoto', 48000.0, 3, '2025-10-15', '2025-12-31', 'PENDIENTE_DE_APROBACION', 'natalia.barrionuevo@avenga.com', NULL, NULL, NULL, 6),
-('Pasante IT', 'Pasante IT', 'Córdoba', 'Híbrida', 725888.0, 3, '2025-12-01', '2026-03-01', 'PENDIENTE_DE_APROBACION', 'rrhh@claro.com.ar', 'Conocimientos de lenguaje de base de datos Oracle\nConocimientos en metodologías ágiles y DevOps\nConocimientos de Linux\nPoder dar soporte a ejecuciones realizadas por los usuarios que usan las herramientas de IC/DC\nInglés (nivel medio)', 'Simplicidad en tu forma de pensar y hacer\nVocación de servicio', 'OSDE 210', 19),
-('Pasante de Garantía', 'Pasante de Garantía', 'Córdoba', 'Presencial', 712656.0, 2, '2025-12-01', '2026-03-01', 'PENDIENTE_DE_APROBACION', 'rocio.suarez@grupoquijada.com.ar', 'Estudiantes que estén cursando 3ro o 4to año tendrían los conocimientos necesarios para poder desempeñarse en la posición', 'Manejo de Excel (Básico)', 'SWISS MEDICAL SMG 20', 20),
-('Pasante en Seguridad y Ambiente', 'Pasante en Seguridad y Ambiente', 'Córdoba', 'Presencial', 473101.0, 1, '2025-12-01', '2026-03-01', 'PENDIENTE_DE_APROBACION', 'alfonsina.gioino@dayco.com', 'Conocimiento Excel avanzado', NULL, NULL, 21),
-('Auxiliar de soporte técnico', 'Auxiliar de soporte técnico', 'Córdoba', 'Presencial', 532411.18, 1, '2025-12-01', '2026-03-01', 'PENDIENTE_DE_APROBACION', 'azul.merlo@hospitalprivado.com.ar', 'Conocimientos en reparación y armado de computadoras, redes, impresoras, entre otras. Buen manejo de Word y Excel.', NULL, 'Ninguno', 22);
+('Desarrollador Backend Java', 'Desarrollador Junior', 'Córdoba', 'Híbrida', 50000.0, 2, '2026-11-01', '2027-06-30', 'PUBLICADA', 'rrhh@biofarmaweb.com.ar', NULL, NULL, NULL, 1),
+('Analista de Sistemas', 'Analista Junior', 'Córdoba', 'Presencial', 45000.0, 1, '2026-11-01', '2027-07-15', 'PUBLICADA', 'seleccion@hospital-italiano.org.ar', NULL, NULL, NULL, 3),
+('Desarrollador Frontend React', 'Desarrollador Frontend', 'Córdoba', 'Remoto', 48000.0, 3, '2026-10-15', '2027-08-01', 'PENDIENTE_DE_APROBACION', 'natalia.barrionuevo@avenga.com', NULL, NULL, NULL, 6),
+('Pasante IT', 'Pasante IT', 'Córdoba', 'Híbrida', 725888.0, 3, '2026-12-01', '2027-08-01', 'PENDIENTE_DE_APROBACION', 'rrhh@claro.com.ar', 'Conocimientos de lenguaje de base de datos Oracle\nConocimientos en metodologías ágiles y DevOps\nConocimientos de Linux\nPoder dar soporte a ejecuciones realizadas por los usuarios que usan las herramientas de IC/DC\nInglés (nivel medio)', 'Simplicidad en tu forma de pensar y hacer\nVocación de servicio', 'OSDE 210', 19),
+('Pasante de Garantía', 'Pasante de Garantía', 'Córdoba', 'Presencial', 712656.0, 2, '2026-12-01', '2027-08-01', 'PENDIENTE_DE_APROBACION', 'rocio.suarez@grupoquijada.com.ar', 'Estudiantes que estén cursando 3ro o 4to año tendrían los conocimientos necesarios para poder desempeñarse en la posición', 'Manejo de Excel (Básico)', 'SWISS MEDICAL SMG 20', 20),
+('Pasante en Seguridad y Ambiente', 'Pasante en Seguridad y Ambiente', 'Córdoba', 'Presencial', 473101.0, 1, '2026-12-01', '2027-08-01', 'PENDIENTE_DE_APROBACION', 'alfonsina.gioino@dayco.com', 'Conocimiento Excel avanzado', NULL, NULL, 21),
+('Auxiliar de soporte técnico', 'Auxiliar de soporte técnico', 'Córdoba', 'Presencial', 532411.18, 1, '2026-12-01', '2027-08-01', 'PENDIENTE_DE_APROBACION', 'azul.merlo@hospitalprivado.com.ar', 'Conocimientos en reparación y armado de computadoras, redes, impresoras, entre otras. Buen manejo de Word y Excel.', NULL, 'Ninguno', 22);
 
 --
 -- Inserta relaciones Pasantia-Carrera

@@ -6,6 +6,7 @@ import Home from "./pages/Home.jsx";
 import Internships from "./pages/Internships.jsx";
 import Login from "./pages/Login.jsx";
 import Empresas from "./pages/Empresas.jsx";
+import EmpresaDetalle from "./pages/EmpresaDetalle.jsx";
 
 // NUEVO:
 import RegistrarEmpresa from "./pages/RegistrarEmpresa.jsx";
@@ -80,6 +81,7 @@ export default function App() {
       <Route path="/pasantias/:id" element={<PasantiaDetalle />} />
       <Route path="/postulaciones/pasantia/:pasantiaId" element={<PostulacionDetalle />} />
       <Route path="/empresas" element={<Empresas />} />
+      <Route path="/empresas/:id" element={<EmpresaDetalle />} />
       <Route path="/administrar-usuarios" element={<RegistrarUsuario />} />
       <Route path="/registrarse" element={<RegistrarEstudiante />} />
       <Route path="/login" element={<Login />} />

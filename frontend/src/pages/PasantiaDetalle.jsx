@@ -312,7 +312,7 @@ export default function PasantiaDetalle() {
         idPasantia: parseInt(id, 10),
         idEstudiante: estudianteData.idEstudiante,
         fechaPostulacion: new Date().toISOString().split("T")[0],
-        estado: "BORRADOR",
+        estado: "PENDIENTE_APROBACION",
         idCv: cvToSend
       };
 
@@ -492,22 +492,45 @@ export default function PasantiaDetalle() {
           </article>
 
           <aside>
-              {/* Button to confirm postulacion - only for ESTUDIANTE users without existing postulacion */}
-              {user && user.rol === "ESTUDIANTE" && !postulacion && pasantia?.estado === "PUBLICADA" && (
-                <div className="job-card" style={{ padding: "1.5rem", marginBottom: "1rem" }}>
-                  <h3 style={{ fontSize: "1.1em", marginBottom: "1rem" }}>Postularse</h3>
-                  <p style={{ marginBottom: "1rem", fontSize: "0.9em" }}>
-                    ¿Deseas postular a esta pasantía?
-                  </p>
-                  <button
-                    className="btn"
-                    onClick={() => setConfirmOpen(true)}
-                    disabled={registering}
-                    style={{ width: "100%" }}
-                  >
-                    {registering ? "Registrando..." : "Postularse"}
-                  </button>
-                </div>
+              {/* Button to confirm postulacion or show already applied */}
+              {user && user.rol === "ESTUDIANTE" && pasantia?.estado === "PUBLICADA" && (
+                postulacion ? (
+                  <div className="job-card" style={{ padding: "1.5rem", marginBottom: "1rem" }}>
+                    <h3 style={{ fontSize: "1.1em", marginBottom: "0.75rem" }}>Estado de postulación</h3>
+                    <p style={{ marginBottom: "1rem", fontSize: "0.9em", color: "#4b5563" }}>
+                      Ya te encuentras postulado a esta pasantía ({postulacion.estado || "EN PROCESO"}).
+                    </p>
+                    <button
+                      className="btn"
+                      disabled
+                      style={{
+                        width: "100%",
+                        backgroundColor: "#16a34a",
+                        borderColor: "#16a34a",
+                        color: "#ffffff",
+                        cursor: "default",
+                        opacity: 0.9
+                      }}
+                    >
+                      Ya postulado
+                    </button>
+                  </div>
+                ) : (
+                  <div className="job-card" style={{ padding: "1.5rem", marginBottom: "1rem" }}>
+                    <h3 style={{ fontSize: "1.1em", marginBottom: "1rem" }}>Postularse</h3>
+                    <p style={{ marginBottom: "1rem", fontSize: "0.9em" }}>
+                      ¿Deseas postular a esta pasantía?
+                    </p>
+                    <button
+                      className="btn"
+                      onClick={() => setConfirmOpen(true)}
+                      disabled={registering}
+                      style={{ width: "100%" }}
+                    >
+                      {registering ? "Registrando..." : "Postularse"}
+                    </button>
+                  </div>
+                )
               )}
 
             {/* Button to view all postulaciones - shows if there are ANY postulaciones */}

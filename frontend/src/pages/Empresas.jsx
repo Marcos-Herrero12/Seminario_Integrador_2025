@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import FilterBar from "../components/FilterBar.jsx";
 import "../styles/empresas.css";
 
@@ -49,6 +49,7 @@ function ConfirmDialog({ open, title, message, confirmText = "Eliminar", cancelT
 }
 
 export default function Empresas() {
+  const navigate = useNavigate();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -294,7 +295,7 @@ export default function Empresas() {
                     </div>
 
                     <div className="emp-actions">
-                      <button className="btn btn-primary " onClick={() => alert("Perfil aún no implementado")}>
+                      <button className="btn btn-primary " onClick={() => navigate(`/empresas/${e.idEmpresa}`)}>
                         Ver perfil
                       </button>
                       {(e.emailContacto || e.email) && (

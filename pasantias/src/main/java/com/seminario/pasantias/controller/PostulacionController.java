@@ -89,6 +89,12 @@ public class PostulacionController {
             response.put("data", postulacion);
 
             return ResponseEntity.ok(response);
+        } catch (org.springframework.security.access.AccessDeniedException e) {
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("codigo", -1);
+            errorResponse.put("mensaje", e.getMessage());
+            errorResponse.put("data", null);
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponse);
         } catch (Exception e) {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("codigo", -1);
@@ -112,6 +118,12 @@ public class PostulacionController {
             response.put("data", postulaciones);
 
             return ResponseEntity.ok(response);
+        } catch (org.springframework.security.access.AccessDeniedException e) {
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("codigo", -1);
+            errorResponse.put("mensaje", e.getMessage());
+            errorResponse.put("data", null);
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponse);
         } catch (Exception e) {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("codigo", -1);
@@ -174,6 +186,12 @@ public class PostulacionController {
             response.put("mensaje", "Postulaciones encontradas: " + postulaciones.size());
             response.put("data", postulaciones);
             return ResponseEntity.ok(response);
+        } catch (org.springframework.security.access.AccessDeniedException e) {
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("codigo", -1);
+            errorResponse.put("mensaje", e.getMessage());
+            errorResponse.put("data", null);
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponse);
         } catch (Exception e) {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("codigo", -1);
@@ -222,6 +240,12 @@ public class PostulacionController {
             response.put("mensaje", "Postulaciones encontradas");
             response.put("data", postulaciones);
             return ResponseEntity.ok(response);
+        } catch (org.springframework.security.access.AccessDeniedException e) {
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("codigo", -1);
+            errorResponse.put("mensaje", e.getMessage());
+            errorResponse.put("data", null);
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body(errorResponse);
         } catch (Exception e) {
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("codigo", -1);

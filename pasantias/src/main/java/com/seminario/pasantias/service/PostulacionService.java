@@ -70,16 +70,7 @@ public class PostulacionService {
         Estudiante estudiante = estudianteOpt.get();
         System.out.println("AGUSTIN PASANTIA " + pasantia.toString() );
 
-        // TS-05 Cross-Career Guard: el estudiante solo puede postular a pasantías de su carrera/especialidad
-        // La especialidad del estudiante se compara con los nombres de carreras habilitadas para la pasantía.
-        if (estudiante.getEspecialidad() != null && !estudiante.getEspecialidad().isBlank()) {
-            List<Carrera> carrerasHabilitadas = pasantiaMapper.findCarrerasByPasantiaId(pasantia.getIdPasantia());
-            boolean pertenece = carrerasHabilitadas.stream()
-                    .anyMatch(c -> c.getNombre() != null && c.getNombre().equalsIgnoreCase(estudiante.getEspecialidad()));
-            if (!pertenece) {
-                throw new IllegalArgumentException("Carrera no permitida");
-            }
-        }
+        // La carrera sugerida en la pasantía es orientativa/opcional: no bloquea la postulación.
 
         // Verificar que la pasantía esté en estado PUBLICADA
         if (pasantia.getEstado() != EstadoPasantia.PUBLICADA) {
@@ -304,6 +295,21 @@ public class PostulacionService {
      */
     @Transactional(readOnly = true)
     public List<PostulacionResponseDTO> obtenerTodasPostulacionesPorPasantia(Integer pasantiaId) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_EMPRESA".equals(a.getAuthority()))) {
+            Usuario usuario = usuarioService.findByUsername(auth.getName())
+                    .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+            Empresa empresa = empresaMapper.findByIdUsuario(usuario.getIdUsuario());
+            Pasantia pasantia = pasantiaMapper.findById(pasantiaId)
+                    .orElseThrow(() -> new IllegalArgumentException("Pasantía no encontrada"));
+            if (empresa == null || pasantia.getEmpresa() == null
+                    || !empresa.getIdEmpresa().equals(pasantia.getEmpresa().getIdEmpresa())) {
+                throw new org.springframework.security.access.AccessDeniedException(
+                        "No tienes permiso para ver las postulaciones de otra empresa");
+            }
+        }
+
         List<PostulacionResponseDTO> postulaciones = postulacionMapper.findAllByPasantiaId(pasantiaId);
         
         // Calcular campos adicionales

@@ -42,6 +42,7 @@ export default function CompletarPerfil() {
   const [cvLoading, setCvLoading] = useState(false);
   const [cvError, setCvError] = useState("");
   const [cvUploading, setCvUploading] = useState(false);
+  const [carreras, setCarreras] = useState([]);
 
   // Verificar autenticación
   useEffect(() => {
@@ -68,7 +69,17 @@ export default function CompletarPerfil() {
     }
   }, [userInfo]);
 
-  // Cargar id estudiante y CVs
+  // Cargar carreras disponibles
+  useEffect(() => {
+    fetch(`${API}/carreras/listarCarreras`, {
+      headers: { Accept: "application/json;charset=UTF-8" }
+    })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => setCarreras(Array.isArray(data) ? data : []))
+      .catch(() => setCarreras([]));
+  }, []);
+
+  // Cargar id estudiante, datos actuales del perfil y CVs
   useEffect(() => {
     async function loadCvData() {
       if (!userInfo) return;
@@ -81,6 +92,19 @@ export default function CompletarPerfil() {
           headers: { Authorization: `Bearer ${token}`, Accept: "application/json;charset=UTF-8" }
         });
         const dataEst = await safeJson(resEst);
+        if (dataEst && typeof dataEst === "object") {
+          setForm((prev) => ({
+            ...prev,
+            especialidad: dataEst.especialidad || "",
+            nroLegajo: dataEst.nroLegajo || "",
+            calle: dataEst.calle || "",
+            nroCalle: dataEst.nroCalle !== null && dataEst.nroCalle !== undefined ? String(dataEst.nroCalle) : "",
+            barrio: dataEst.barrio || "",
+            localidad: dataEst.localidad || "",
+            provincia: dataEst.provincia || "",
+            telFijo: dataEst.telFijo || ""
+          }));
+        }
         const idEst = dataEst?.idEstudiante || dataEst?.id;
         setStudentId(idEst || null);
         if (!idEst) throw new Error("No se pudo obtener el id del estudiante");
@@ -318,15 +342,20 @@ export default function CompletarPerfil() {
               <div className="form-row">
                 <div className={`field ${errors.especialidad ? "has-error" : ""}`}>
                   <label htmlFor="especialidad">Especialidad/Carrera *</label>
-                  <input
+                  <select
                     id="especialidad"
-                    type="text"
                     name="especialidad"
-                    placeholder="Ingeniería en Sistemas"
                     value={form.especialidad}
                     onChange={handleChange}
                     disabled={loading}
-                  />
+                  >
+                    <option value="">Selecciona una carrera</option>
+                    {carreras.map((c) => (
+                      <option key={c.id || c.nombre} value={c.nombre}>
+                        {c.nombre}
+                      </option>
+                    ))}
+                  </select>
                   {errors.especialidad && <div className="error">{errors.especialidad}</div>}
                 </div>
 

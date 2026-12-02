@@ -174,11 +174,11 @@ class PasantiasIntegrationTests {
     }
 
     @Test
-    @WithMockUser(username = "estudiante1", roles = "ESTUDIANTE")
-    void TS_05_crossCareerGuard_shouldRejectWhenCareerMismatch() throws Exception {
+    @WithMockUser(username = "estudiante2", roles = "ESTUDIANTE")
+    void TS_05_crossCareerApplication_shouldBeAllowedAsOptionalRequirement() throws Exception {
         // estudianteId=2 (María López) tiene especialidad "Ingeniería Industrial" (seed)
-        // esta pasantía solo permite carreraId=6 ("Ingeniería en Sistemas")
-        Integer pasantiaId = createPublishedInternship(1, "Pasantía TS-05 Sistemas only");
+        // aunque la pasantía sugiera carreraId=6 ("Ingeniería en Sistemas"), puede postularse igual
+        Integer pasantiaId = createPublishedInternship(1, "Pasantía TS-05 Sistemas sugerida");
 
         PostulacionRequestDTO request = new PostulacionRequestDTO();
         request.setFechaPostulacion(LocalDate.now());
@@ -191,9 +191,9 @@ class PasantiasIntegrationTests {
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content(objectMapper.writeValueAsString(request))
                 )
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.codigo").value(-1))
-                .andExpect(jsonPath("$.mensaje").value(org.hamcrest.Matchers.containsString("Carrera no permitida")));
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.codigo").value(0))
+                .andExpect(jsonPath("$.data.estado").value("PENDIENTE_APROBACION"));
     }
 
     @Test

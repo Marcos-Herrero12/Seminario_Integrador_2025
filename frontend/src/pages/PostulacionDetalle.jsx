@@ -151,7 +151,7 @@ export default function PostulacionDetalle() {
           <div className="emp-alert error">
             {error}
             <button className="link" onClick={() => navigate("/pasantias")}>
-              Volver a pasantÃ­as
+              Volver a pasantías
             </button>
           </div>
         </div>
@@ -189,7 +189,7 @@ export default function PostulacionDetalle() {
           <h1>Postulaciones</h1>
           {pasantia && (
             <p className="muted">
-              {pasantia.titulo} Â· {postulaciones.length} {postulaciones.length === 1 ? "postulaciÃ³n" : "postulaciones"}
+              {pasantia.titulo} · {postulaciones.length} {postulaciones.length === 1 ? "postulación" : "postulaciones"}
             </p>
           )}
         </header>
@@ -206,7 +206,7 @@ export default function PostulacionDetalle() {
             </div>
             {pasantia?.estado && (
               <div className="summary-card">
-                <div className="summary-label">Estado de pasantÃ­a</div>
+                <div className="summary-label">Estado de pasantía</div>
                 <span className={getEstadoBadgeClass(pasantia.estado)}>{pasantia.estado}</span>
               </div>
             )}
@@ -238,7 +238,7 @@ export default function PostulacionDetalle() {
           <div className="job-card" style={{ padding: "1.5rem", marginBottom: "1.5rem" }}>
             <div className="pasantia-head">
               <div>
-                <p className="muted" style={{ marginBottom: "6px" }}>PasantÃ­a</p>
+                <p className="muted" style={{ marginBottom: "6px" }}>Pasantía</p>
                 <h2 style={{ fontSize: "1.1rem", margin: 0 }}>{pasantia.titulo}</h2>
               </div>
               {pasantia.estado && (
@@ -272,7 +272,7 @@ export default function PostulacionDetalle() {
           <div className="job-card" style={{ padding: "2rem", textAlign: "center" }}>
             <p style={{ marginBottom: "0.3rem" }}>
               {postulaciones.length === 0
-                ? "No hay postulaciones para esta pasantÃ­a."
+                ? "No hay postulaciones para esta pasantía."
                 : "No se encontraron postulaciones con ese filtro."}
             </p>
             {postulaciones.length > 0 && (
@@ -290,7 +290,7 @@ export default function PostulacionDetalle() {
                     <h3 className="postulacion-card__title">
                       {postulacion.nombreEstudiante} {postulacion.apellidoEstudiante}
                     </h3>
-                    <p className="muted">PostulaciÃ³n #{postulacion.idPostulacion}</p>
+                    <p className="muted">Postulación #{postulacion.idPostulacion}</p>
                   </div>
                   <span className={getEstadoBadgeClass(postulacion.estado)}>
                     {postulacion.estado || "Sin estado"}
@@ -299,9 +299,9 @@ export default function PostulacionDetalle() {
 
                 <div className="postulacion-card__grid">
                   <section>
-                    <h4>Datos de la postulaciÃ³n</h4>
+                    <h4>Datos de la postulación</h4>
                     <dl>
-                      <dt>Fecha de postulaciÃ³n</dt>
+                      <dt>Fecha de postulación</dt>
                       <dd>{formatDate(postulacion.fechaPostulacion)}</dd>
                       {postulacion.fechaInicioContrato && (
                         <>
@@ -311,7 +311,7 @@ export default function PostulacionDetalle() {
                       )}
                       {postulacion.duracionMeses && (
                         <>
-                          <dt>DuraciÃ³n</dt>
+                          <dt>Duración</dt>
                           <dd>{postulacion.duracionMeses} meses</dd>
                         </>
                       )}
@@ -335,13 +335,13 @@ export default function PostulacionDetalle() {
                       )}
                       {postulacion.telefonoEstudiante && (
                         <>
-                          <dt>TelÃ©fono celular</dt>
+                          <dt>Teléfono celular</dt>
                           <dd><a href={`tel:${postulacion.telefonoEstudiante}`}>{postulacion.telefonoEstudiante}</a></dd>
                         </>
                       )}
                       {postulacion.telefonoFijoEstudiante && (
                         <>
-                          <dt>TelÃ©fono fijo</dt>
+                          <dt>Teléfono fijo</dt>
                           <dd>{postulacion.telefonoFijoEstudiante}</dd>
                         </>
                       )}
@@ -365,7 +365,7 @@ export default function PostulacionDetalle() {
                       )}
                       {(postulacion.calleEstudiante || postulacion.nroCalleEstudiante) && (
                         <>
-                          <dt>DirecciÃ³n</dt>
+                          <dt>Dirección</dt>
                           <dd>
                             {postulacion.calleEstudiante} {postulacion.nroCalleEstudiante}
                             {postulacion.barrioEstudiante && `, ${postulacion.barrioEstudiante}`}
