@@ -40,6 +40,7 @@ export default function Internships() {
   const [finalizing, setFinalizing] = useState(new Set());
   const [careers, setCareers] = useState([]);
   const [appliedIds, setAppliedIds] = useState(new Set());
+  const [onlyMine, setOnlyMine] = useState(false);
 
   const readUserFromStorage = useCallback(() => {
     const token = getStoredItem("authToken");
@@ -71,22 +72,34 @@ export default function Internships() {
 
   const isAdmin = user?.rol === "ADMINISTRADOR";
 
-  async function load() {
+  const load = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
-      const res = await fetch(`${API}/pasantias`, {
-        headers: { 
-          Accept: "application/json;charset=UTF-8",
-          "Content-Type": "application/json;charset=UTF-8"
-        }
-      });
+      const token = getStoredItem("authToken");
+      const useMisPasantias = onlyMine && user?.rol === "EMPRESA" && token;
+      const isStudentOrGuest = !user || user?.rol === "ESTUDIANTE";
+      const url = useMisPasantias
+        ? `${API}/pasantias/misPasantias`
+        : isStudentOrGuest
+          ? `${API}/pasantias/publicadas`
+          : `${API}/pasantias`;
+      const headers = {
+        Accept: "application/json;charset=UTF-8",
+        "Content-Type": "application/json;charset=UTF-8"
+      };
+      if (useMisPasantias) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+
+      const res = await fetch(url, { headers });
       
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       
       // Asegurar que la respuesta se decodifique como UTF-8
       const text = await res.text();
-      const data = JSON.parse(text);
+      const parsed = JSON.parse(text);
+      const data = useMisPasantias ? (Array.isArray(parsed?.data) ? parsed.data : []) : parsed;
       
       // Mapear los datos del backend al formato esperado por el frontend
       const mappedData = Array.isArray(data) ? data.map((p) => {
@@ -122,11 +135,11 @@ export default function Internships() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [onlyMine, user]);
 
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
 
 
   // Prefill filters from query params (e.g. searches from Home)
@@ -367,13 +380,22 @@ export default function Internships() {
                 `${filtered.length} resultado${filtered.length !== 1 ? "s" : ""}${(filters.texto || filters.carrera || filters.modalidad) ? " (filtrado)" : ""}`}
             </span>
             {user?.rol === "EMPRESA" && (
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => navigate("/registrar-pasantia")}
-              >
-                + Nueva pasantía
-              </button>
+              <>
+                <button
+                  type="button"
+                  className={`btn ${onlyMine ? "btn-primary" : "btn-outline"}`}
+                  onClick={() => setOnlyMine((v) => !v)}
+                >
+                  {onlyMine ? "Todas las pasantías" : "Mis pasantías"}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => navigate("/registrar-pasantia")}
+                >
+                  + Nueva pasantía
+                </button>
+              </>
             )}
           </div>
         </header>
@@ -471,10 +493,25 @@ export default function Internships() {
                     <footer>
                       <span className="time">{j.publicada}</span>
                       <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                        {j.aceptaPostulaciones && (!user || user?.rol === "ESTUDIANTE") && !appliedIds.has(j.id) && (
-                          <a className="btn btn-postular" href={`/pasantias/${j.id}`}>
-                            Postular
-                          </a>
+                        {j.aceptaPostulaciones && (!user || user?.rol === "ESTUDIANTE") && (
+                          appliedIds.has(j.id) ? (
+                            <span
+                              className="btn"
+                              style={{
+                                backgroundColor: "#16a34a",
+                                borderColor: "#16a34a",
+                                color: "#ffffff",
+                                cursor: "default",
+                                fontSize: "0.9em"
+                              }}
+                            >
+                              Ya postulado
+                            </span>
+                          ) : (
+                            <a className="btn btn-postular" href={`/pasantias/${j.id}`}>
+                              Postular
+                            </a>
+                          )
                         )}
                         <button 
                           className="btn btn-ghost" 
